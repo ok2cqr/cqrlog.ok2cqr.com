@@ -21,7 +21,8 @@ python3 build.py --changelog ../cqrlog/CHANGELOG --releases releases.json
 - **Version and date** (hero, Download): the newest published, non-draft
   release; the date comes from its CHANGELOG entry.
 - **News**: the last 4 released versions from the CHANGELOG at the newest
-  release tag, `+` lines as New, `-` as Fixed. `*` lines (development) are
+  release tag, the lines without a mark at the start of a version as its
+  summary, `+` lines as New, `-` as Fixed. `*` lines (development) are
   left out, so is the "(Petr, OK2CQR)" credit; other contributors are kept.
 - **Download**: asset links matched by name (`DOWNLOADS` in `build.py`). A file
   missing from the newest release (the DMG uploaded later) links to the newest

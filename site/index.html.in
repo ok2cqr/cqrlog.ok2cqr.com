@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CQRLOG – advanced ham radio logger for Linux and macOS</title>
-<meta name="description" content="CQRLOG is a free, open-source ham radio logger for Linux and macOS, focused on everyday HF logging of CW and SSB contacts. Current version {{version}}.">
+<title>CQRLOG – advanced ham radio logger for Linux, Windows and macOS</title>
+<meta name="description" content="CQRLOG is a free, open-source ham radio logger for Linux, Windows and macOS, focused on everyday HF logging of CW and SSB contacts. Current version {{version}}.">
 <link rel="canonical" href="https://cqrlog.ok2cqr.com/">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CQRLOG">
 <meta property="og:url" content="https://cqrlog.ok2cqr.com/">
-<meta property="og:title" content="CQRLOG – advanced ham radio logger for Linux and macOS">
+<meta property="og:title" content="CQRLOG – advanced ham radio logger for Linux, Windows and macOS">
 <meta property="og:description" content="Free, open-source logger for everyday HF logging of CW and SSB contacts. Current version {{version}}.">
 <meta property="og:image" content="https://cqrlog.ok2cqr.com/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -133,7 +133,7 @@ footer .wrap{padding:20px;font-size:14px;color:var(--ink2);display:flex;flex-wra
 
   <section class="hero">
     <h1>CQRLOG</h1>
-    <p class="subtitle">Advanced ham radio logger for Linux and macOS</p>
+    <p class="subtitle">Advanced ham radio logger for Linux, Windows and macOS</p>
     <p class="release">Version {{version}}, released {{date}} · <a href="#download">Download</a> · <a href="#news">What’s new</a></p>
     <a class="zoom" href="assets/cqrlog-darkmode.png"><img class="shot" src="assets/cqrlog-darkmode.png" width="1920" height="1200" alt="CQRLOG main window with New QSO, band map, grayline and DX cluster"></a>
     <ul class="gallery">
@@ -161,7 +161,7 @@ footer .wrap{padding:20px;font-size:14px;color:var(--ink2);display:flex;flex-wra
         <li>DX cluster, RBN and graphical band maps</li>
         <li>LoTW, eQSL, ClubLog, HamQTH and HRDLog</li>
         <li>DXCC, WAZ, ITU and IOTA statistics</li>
-        <li>MariaDB/MySQL database, ADIF import and export</li>
+        <li>Logs in SQLite files or in MariaDB/MySQL, ADIF import and export</li>
       </ul>
     </div>
   </section>
@@ -199,7 +199,7 @@ footer .wrap{padding:20px;font-size:14px;color:var(--ink2);display:flex;flex-wra
       </div>
       <div>
         <h3>Your data stays yours</h3>
-        <p>The log is a MariaDB/MySQL database. CQRLOG can run its own database server in your home directory, or use a server on your network so several computers share one log. Keep as many separate logs as you need, import and export ADIF, export Cabrillo, EDI and SOTA, and let CQRLOG back up the log every time you close it.</p>
+        <p>Each log is one SQLite file on your computer, with no database server to set up. If you want several computers to share one log, keep it on a MariaDB/MySQL server in your network. Keep as many separate logs as you need, import and export ADIF, export Cabrillo, EDI and SOTA, and let CQRLOG save a complete backup every time you close it.</p>
       </div>
     </div>
   </section>
@@ -214,7 +214,7 @@ footer .wrap{padding:20px;font-size:14px;color:var(--ink2);display:flex;flex-wra
 
   <section id="download">
     <h2 style="margin-bottom:4px">Download</h2>
-    <p class="lead">Version {{version}}, released {{date}}. Requires MariaDB or MySQL, hamlib and OpenSSL.</p>
+    <p class="lead">Version {{version}}, released {{date}}. No database server is needed.</p>
     <div class="downloads">
 {{downloads}}
     </div>
@@ -230,33 +230,41 @@ footer .wrap{padding:20px;font-size:14px;color:var(--ink2);display:flex;flex-wra
       </div>
       <div>
         <h3>Which package should I use on Linux?</h3>
-        <p>On Ubuntu 26.04+ and Fedora 44 use the native package. On other distributions use Flatpak or Snap. The AppImage is a Qt5 build for older distributions and includes hamlib and MariaDB.</p>
+        <p>On Ubuntu 26.04+ and Fedora 44 use the native package. On other distributions use Flatpak or Snap. The AppImage is a Qt5 build for older distributions and includes hamlib.</p>
       </div>
       <div>
         <h3>How do I install the Flatpak or the Snap?</h3>
         <p>Both are files from the release, not from an app store. Flatpak: <code>flatpak install --user cqrlog.flatpak</code>; when you update, add <code>--reinstall</code>, otherwise the old version stays installed. Snap: <code>sudo snap install --dangerous cqrlog_*.snap</code>, then <code>sudo snap connect cqrlog:raw-usb</code> for a serial rig.</p>
-        <p>Neither of them starts its own database server. Install MariaDB on the computer or use one on your network, and untick “Save log data to local machine” in the database connection window.</p>
+        <p>Keep the logs in SQLite files, the first choice on the first start. Neither package starts its own database server; for logs in MySQL/MariaDB use a server on the computer or on your network, and untick “Save log data to local machine” in the database connection window.</p>
+      </div>
+      <div>
+        <h3>What do I need on Windows?</h3>
+        <p>64-bit Windows 7 SP1 or newer. The installer brings hamlib and the other libraries, and it can install CQRLOG without administrator rights. For LoTW install TrustedQSL as well. Logs are SQLite files, or databases on a MySQL/MariaDB server you already have.</p>
       </div>
       <div>
         <h3>What do I need on macOS?</h3>
-        <p>A Mac with Apple Silicon and a MariaDB server, for example from Homebrew: <code>brew install mariadb</code> and <code>brew services start mariadb</code>. hamlib and the other libraries are inside the app.</p>
+        <p>A Mac with Apple Silicon and macOS 27 or newer. hamlib and the other libraries are inside the app. You do not need Homebrew or a database server.</p>
+      </div>
+      <div>
+        <h3>Should I move my logs from MySQL to SQLite?</h3>
+        <p>You do not have to, logs in MySQL/MariaDB keep working. If you want to get rid of the database server, File → Open log → Utils → Copy logs to SQLite copies them with everything in them. The MySQL logs stay as they are.</p>
       </div>
       <div>
         <h3>CQRLOG says that MySQL could not be started</h3>
-        <p>With “Save log data to local machine” CQRLOG runs its own MariaDB server with the data in <code>~/.config/cqrlog/database</code>. The server program must be installed (<code>mariadb-server</code> on Linux, <code>brew install mariadb</code> on macOS), but the system database service does not have to run.</p>
+        <p>This concerns only logs kept in MySQL. With “Save log data to local machine” CQRLOG runs its own MariaDB server with the data in <code>~/.config/cqrlog/database</code>. The server program must be installed (<code>mariadb-server</code> on Linux, <code>brew install mariadb</code> on macOS), but the system database service does not have to run.</p>
         <p>The reason is in <code>~/.config/cqrlog/database/mysql.err</code>; the error window has a button that opens it. Often it is a database server left running after CQRLOG crashed, which ends with a restart of the computer, or “Permission denied” from AppArmor on Ubuntu, which the CQRLOG .deb package sets up. If that does not help, open a GitHub issue and attach the last 20 lines of mysql.err.</p>
       </div>
       <div>
         <h3>Will an upgrade keep my log?</h3>
-        <p>Yes. The database is upgraded on the first start of a new version; on a large log some upgrades take a while. Turn on the automatic backup in Preferences → Exit / Auto backup, so a copy of the log is saved every time you close CQRLOG.</p>
+        <p>Yes. The database is upgraded on the first start of a new version; on a large log some upgrades take a while. Turn on the complete backup in Preferences → Exit &amp; Auto backup, so a copy of the whole log is saved every time you close CQRLOG.</p>
       </div>
       <div>
         <h3>Can several computers use one log?</h3>
-        <p>Yes. Run MariaDB on one machine in your network and connect to it from each computer. CQRLOG reconnects by itself when the network or the server comes back after an outage.</p>
+        <p>Yes, when it is kept in MySQL/MariaDB. Run the server on one machine in your network and connect to it from each computer. CQRLOG reconnects by itself when the network or the server comes back after an outage.</p>
       </div>
       <div>
         <h3>How do I move my log from another program?</h3>
-        <p>Export it as ADIF and import it in the QSO list window with File → Import → ADIF. Country, zones and statistics are computed during the import.</p>
+        <p>Export it there as ADIF. In a new log CQRLOG offers the import by itself; later it is in the New QSO window under File → Import ADIF. Country, zones and statistics are computed during the import.</p>
       </div>
       <div>
         <h3>Does it work with FT8 and other digital modes?</h3>

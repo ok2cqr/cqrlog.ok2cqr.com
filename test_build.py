@@ -12,6 +12,7 @@ CHANGELOG = """<!-- comment
 -->
 
 3.3.0 (2026-10-23)
+  Summary of <the> release.
   + one shared RBN connection (Petr, OK2CQR)
   - grayline shadow fixed (Petr, OK2CQR)
   + GTK3 support (Saku, OH1KH)
@@ -42,6 +43,8 @@ class ParseChangelog(unittest.TestCase):
         vs = build.parse_changelog(CHANGELOG)
         self.assertEqual([v['version'] for v in vs], ['3.3.0', '3.2.1', '3.2.0', '3.1.0', '3.0.0'])
         self.assertEqual(vs[0]['date'], '2026-10-23')
+        self.assertEqual(vs[0]['intro'], ['Summary of <the> release.'])
+        self.assertEqual(vs[1]['intro'], [])
         self.assertEqual(vs[0]['items'], [
             ('+', 'One shared RBN connection'),
             ('-', 'Grayline shadow fixed'),
@@ -102,6 +105,7 @@ class Build(unittest.TestCase):
         self.assertIn('<details open>\n        <summary><strong>CQRLOG 3.3.0</strong>', page)
         self.assertEqual(page.count('<details'), NEWS)
         self.assertNotIn('CQRLOG 3.0.0', page)
+        self.assertIn('<p>Summary of &lt;the&gt; release.</p>', page)
         self.assertIn('Debian package paths &lt;fixed&gt;', page)
         self.assertIn('https://dl/v3.3.0/cqrlog-3.3.0-1.fc44.x86_64.rpm', page)
         self.assertIn('Apple Silicon (version 3.2.1)', page)

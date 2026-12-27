@@ -48,7 +48,9 @@ DOWNLOADS = [
                ('arm64', r'^cqrlog_.*_arm64\.snap$')]},
     {'name': 'AppImage', 'note': 'older Linux distributions, Qt5',
      'files': [('x86_64', r'-x86_64\.AppImage$')]},
-    {'name': 'macOS', 'note': 'signed and notarized .dmg, Apple Silicon',
+    {'name': 'Windows', 'note': '64-bit installer, Windows 7 SP1+',
+     'files': [('x86_64', r'-win64-setup\.exe$')]},
+    {'name': 'macOS', 'note': 'signed and notarized .dmg, macOS 27+, Apple Silicon',
      'files': [('arm64', r'-macOS\.dmg$')]},
 ]
 
@@ -62,7 +64,9 @@ VERSION_LINE = re.compile(r'^(\d+\.\d+\.\d+)\s+\((\d{4}-\d{2}-\d{2})\)\s*$')
 
 
 def parse_changelog(text):
-    """Return [{'version', 'date', 'items': [(kind, text), ...]}], newest first."""
+    """Return [{'version', 'date', 'intro': [text, ...],
+    'items': [(kind, text), ...]}], newest first. The intro are the lines
+    without a mark before the first item."""
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
     versions = []
     cur = None
@@ -70,10 +74,14 @@ def parse_changelog(text):
         line = raw.strip()
         m = VERSION_LINE.match(line)
         if m:
-            cur = {'version': m.group(1), 'date': m.group(2), 'items': []}
+            cur = {'version': m.group(1), 'date': m.group(2), 'intro': [], 'items': []}
             versions.append(cur)
             continue
-        if cur is None or len(line) < 2 or line[0] not in '+-*':
+        if cur is None or len(line) < 2:
+            continue
+        if line[0] not in '+-*':
+            if not cur['items']:
+                cur['intro'].append(line)
             continue
         item = OWN_CREDIT.sub('', line[1:].strip())
         if item:
@@ -124,6 +132,7 @@ def render_changelog(versions):
         out.append('        <summary><strong>CQRLOG %s</strong> <span>%s</span></summary>'
                    % (esc(v['version']), esc(v['date'])))
         out.append('        <div class="body">')
+        out.extend('          <p>%s</p>' % esc(t) for t in v['intro'])
         for kind, title in KINDS:
             items = [t for k, t in v['items'] if k == kind]
             if not items:
